@@ -1,28 +1,84 @@
-/* ===== 全局样式:深色工业风 ===== */
+/* =====================================================================
+   工业控制室美学 (Industrial Control Room)
+   - 等宽字体强化数据感
+   - 锐利边角、细线网格
+   - 琥珀/青信号色 + 深工业灰
+   - 微妙扫描线纹理
+   ===================================================================== */
+
 :root {
-  --bg: #0f1419;
-  --bg-card: #1a1f2e;
-  --bg-card-hover: #222838;
-  --border: #2a3142;
-  --text: #e4e7ec;
-  --text-dim: #8b95a7;
-  --accent: #3dd68c;        /* 绿色 - 运行/在线 */
-  --accent-blue: #4a9eff;   /* 蓝色 - 数据 */
-  --accent-orange: #ff9f43; /* 橙色 - 警告 */
-  --accent-red: #ff5b5b;    /* 红色 - 离线/错误 */
-  --accent-purple: #a78bfa; /* 紫色 - 可写 */
-  --radius: 10px;
-  --shadow: 0 4px 12px rgba(0,0,0,0.3);
+  /* 基础色:深工业灰阶 */
+  --bg:           #07090d;   /* 控制室黑 */
+  --bg-elev-1:   #0d1117;   /* 卡片底 */
+  --bg-elev-2:   #141b24;   /* 卡片悬停 */
+  --bg-elev-3:   #1b2330;   /* 选中态 */
+  --grid-line:   rgba(74, 158, 255, 0.04);
+
+  /* 边线 */
+  --border:       #1f2632;
+  --border-strong:#2a3445;
+  --border-soft:  #161c26;
+
+  /* 文本 */
+  --text:         #d8dee9;
+  --text-dim:     #7a8599;
+  --text-faint:   #4a5466;
+
+  /* 信号色(克制 + 语义清晰) */
+  --sig-run:     #3dd68c;    /* 运行/在线 - 绿 */
+  --sig-data:    #4a9eff;    /* 数据/读 - 青 */
+  --sig-warn:    #ffb454;    /* 警告/示例 - 琥珀 */
+  --sig-err:     #ff5b6b;    /* 错误/离线 - 红 */
+  --sig-write:   #c084fc;    /* 写入 - 紫 */
+
+  /* 别名(向后兼容旧变量) */
+  --accent:        var(--sig-run);
+  --accent-blue:   var(--sig-data);
+  --accent-orange: var(--sig-warn);
+  --accent-red:    var(--sig-err);
+  --accent-purple: var(--sig-write);
+  --bg-card:       var(--bg-elev-1);
+  --bg-card-hover: var(--bg-elev-2);
+  --app-bg:        var(--bg);
+
+  /* 形状:锐利 */
+  --radius:     4px;
+  --radius-sm:  2px;
+  --radius-lg:  6px;
+
+  /* 字体 */
+  --font-mono:  'JetBrains Mono', 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+  --font-sans:  'Sora', -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --font-disp:  'Sora', var(--font-sans);
+
+  /* 阴影:细线感而非弥散 */
+  --shadow-1:   0 1px 0 rgba(255,255,255,0.03) inset, 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-2:   0 1px 0 rgba(255,255,255,0.04) inset, 0 4px 12px rgba(0,0,0,0.5);
+  --shadow-glow-data: 0 0 0 1px rgba(74,158,255,0.4), 0 0 16px rgba(74,158,255,0.15);
+  --shadow-glow-run:  0 0 0 1px rgba(61,214,140,0.4), 0 0 16px rgba(61,214,140,0.15);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+html, body { height: 100%; }
+
 body {
-  font-family: -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: 'tnum' 1, 'cv11' 1;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.01em;
+
+  /* 工业网格背景 + 微扫描线 */
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+  background-size: 32px 32px, 32px 32px, 100% 3px;
+  background-attachment: fixed;
 }
 
 #app { min-height: 100vh; }
@@ -30,21 +86,50 @@ body {
 /* ===== 通用动画 ===== */
 @keyframes pulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
+  50% { opacity: 0.35; }
 }
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(61,214,140,0.6); }
+  70% { box-shadow: 0 0 0 6px rgba(61,214,140,0); }
+  100% { box-shadow: 0 0 0 0 rgba(61,214,140,0); }
 }
-@keyframes spin {
-  to { transform: rotate(360deg); }
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink-cursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes scan-sweep {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
 }
 
-.fade-enter-active, .fade-leave-active { transition: all 0.3s ease; }
-.fade-enter-from, .fade-leave-to { opacity: 0; transform: scale(0.96); }
+.fade-enter-active, .fade-leave-active { transition: opacity 0.2s cubic-bezier(0.4,0,0.2,1), transform 0.2s cubic-bezier(0.4,0,0.2,1); }
+.fade-enter-from, .fade-leave-to { opacity: 0; transform: scale(0.98); }
 
-/* ===== 滚动条 ===== */
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #3a4258; }
+/* ===== 滚动条:细线工业感 ===== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--sig-data); }
+
+/* 选中态:琥珀色高亮(像终端选中) */
+::selection { background: rgba(255,180,84,0.25); color: var(--text); }
+
+/* 焦点轮廓:无障碍(WCAG 2.2 Focus Appearance) + 工业感 */
+:focus-visible {
+  outline: 2px solid var(--sig-data);
+  outline-offset: 2px;
+}
+
+/* 减少动画偏好:完全禁用动画(无限动画如 pulse 也会停止) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

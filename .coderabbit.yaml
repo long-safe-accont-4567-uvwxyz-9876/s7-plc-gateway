@@ -1,0 +1,4 @@
+# CodeRabbit Review Config
+reviews:
+  auto_review:
+    enabled: true
