@@ -22,23 +22,38 @@ server:
 
 # ----- 上游真实 PLC(被采集方)-----
 plcs:
+  # 示例设备:模拟已连接,可直接进控制台操作(无需真实硬件)
   plc_a:
-    name: "S7-200 SMART"
-    ip: 192.168.2.1     # ← 改成你 PLC 的实际 IP(运行 connect_real_plc.ps1 会自动更新)
-    port: 102            # S7 标准端口
-    rack: 0
-    slot: 1              # S7-200 SMART 固定 slot=1
-    db_number: 1         # V 区 = DB1
-    enabled: true
-  # 第二台 PLC(没有就保持 enabled: false,避免连接超时)
-  plc_b:
-    name: "2#PLC"
-    ip: 192.168.2.2
+    name: "S7-200 SMART (示例)"
+    ip: 192.168.2.1
     port: 102
     rack: 0
     slot: 1
     db_number: 1
-    enabled: false
+    protocol: s7
+    is_sample: true        # 示例设备,模拟连接 + 模拟数据
+    enabled: true
+  # 示例 Modbus 设备
+  plc_b:
+    name: "Modbus 设备 (示例)"
+    ip: 192.168.2.2
+    port: 502
+    rack: 0
+    slot: 0
+    db_number: 1
+    protocol: modbus
+    is_sample: true
+    enabled: true
+  # 真实设备示例(取消注释并改 IP)
+  # plc_c:
+  #   name: "1#线主站"
+  #   ip: 192.168.1.11
+  #   port: 102
+  #   rack: 0
+  #   slot: 1
+  #   protocol: s7
+  #   is_sample: false
+  #   enabled: true
 
 # ----- 采集与转发 -----
 gateway:
