@@ -629,7 +629,7 @@ const panelTabs = [
   { id: 'quick', icon: '◉', label: '快捷' },
   { id: 'single', icon: '⌖', label: '单点' },
   { id: 'batch', icon: '≣', label: '批量' },
-  { id: 'bit', icon: 'ubit', label: '位操作' },
+  { id: 'bit', icon: '⬢', label: '位操作' },
   { id: 'memory', icon: '▦', label: '内存' },
   { id: 'log', icon: '☰', label: '日志' },
 ]
@@ -950,9 +950,14 @@ async function loadMemoryMap() {
   addLog('info', `加载内存 @${memForm.start} (${memForm.length}B)`)
   try {
     const r = await fetch(`/api/plc/${currentDevice.value.id}/memory_map?start=${memForm.start}&length=${memForm.length}`)
-    memoryMap.value = await r.json()
-    if (memoryMap.value.ok) addLog('success', `内存加载成功,${memoryMap.value.length} 字节`)
-    else addLog('error', memoryMap.value.error)
+    const data = await r.json()
+    if (data.ok) {
+      memoryMap.value = data
+      addLog('success', `内存加载成功,${data.length} 字节`)
+    } else {
+      // 保留旧数据,不清空;避免模板访问 undefined 字段崩溃
+      addLog('error', data.error || '内存加载失败')
+    }
   } catch (e) { addLog('error', e.message) }
 }
 

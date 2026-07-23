@@ -125,8 +125,8 @@ async function doWrite() {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px 20px;
-  transition: all 0.25s ease;
-  animation: fadeIn 0.4s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  animation: fade-in 0.4s ease;
 }
 .point-card:hover {
   background: var(--bg-card-hover);
@@ -158,7 +158,7 @@ async function doWrite() {
   align-items: baseline;
   gap: 6px;
   margin: 8px 0 12px;
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .card-value.updated { transform: scale(1.04); }
 .card-value.updated .value { color: var(--accent); text-shadow: 0 0 12px rgba(61,214,140,0.4); }
@@ -211,7 +211,7 @@ async function doWrite() {
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  animation: fadeIn 0.2s;
+  animation: fade-in 0.2s;
 }
 .write-dialog {
   background: var(--bg-card);
@@ -244,7 +244,7 @@ async function doWrite() {
   cursor: pointer;
   font-size: 13px;
   font-weight: 500;
-  transition: all 0.2s;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 .btn-cancel { background: var(--border); color: var(--text); }
 .btn-cancel:hover { background: #3a4258; }
