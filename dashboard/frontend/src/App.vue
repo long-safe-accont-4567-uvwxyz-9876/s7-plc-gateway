@@ -1110,7 +1110,7 @@ watch(pollInterval, () => {
 }
 
 /* 过渡动画 */
-.fade-slide-enter-active, .fade-slide-leave-active { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+.fade-slide-enter-active, .fade-slide-leave-active { transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
 .fade-slide-enter-from { opacity: 0; transform: translateY(6px); }
 .fade-slide-leave-to { opacity: 0; transform: translateY(-6px); }
 
@@ -1120,7 +1120,7 @@ watch(pollInterval, () => {
   padding: 10px 20px; background: var(--sig-data); color: var(--bg);
   border: none; border-radius: var(--radius); cursor: pointer;
   font-family: var(--font-sans); font-weight: 600; font-size: 13px; letter-spacing: 0.04em;
-  transition: all 0.18s; display: flex; align-items: center; gap: 8px;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s, box-shadow 0.18s; display: flex; align-items: center; gap: 8px;
 }
 .btn-primary:hover:not(:disabled) {
   background: #6cb8ff;
@@ -1133,7 +1133,7 @@ watch(pollInterval, () => {
   padding: 10px 16px; background: var(--bg-elev-1); color: var(--text);
   border: 1px solid var(--border-strong); border-radius: var(--radius);
   cursor: pointer; font-family: var(--font-sans); font-size: 13px;
-  transition: all 0.18s;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s, box-shadow 0.18s;
 }
 .btn-secondary:hover:not(:disabled) { border-color: var(--sig-data); color: var(--sig-data); }
 .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -1170,7 +1170,7 @@ watch(pollInterval, () => {
 .list-item {
   display: flex; align-items: center; gap: 14px; background: var(--bg-elev-1);
   border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px;
-  transition: all 0.18s;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s, box-shadow 0.18s;
 }
 .list-item:hover { border-color: var(--sig-data); transform: translateX(2px); }
 .list-item.s7 { border-left: 2px solid var(--sig-data); }
@@ -1190,7 +1190,7 @@ watch(pollInterval, () => {
   padding: 5px 12px; background: transparent; color: var(--sig-data);
   border: 1px solid rgba(74,158,255,0.4); border-radius: var(--radius-sm);
   cursor: pointer; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
-  transition: all 0.18s;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s, box-shadow 0.18s;
 }
 .btn-add:hover { background: rgba(74,158,255,0.15); }
 
@@ -1200,7 +1200,7 @@ watch(pollInterval, () => {
   position: relative; overflow: hidden;
   background: var(--bg-elev-1); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 18px; cursor: pointer;
-  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 0.22s cubic-bezier(0.4, 0, 0.2, 1), color 0.22s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.22s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .card-grid-bg {
   position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
@@ -1240,7 +1240,7 @@ watch(pollInterval, () => {
 .led-indicator.small { width: 10px; height: 10px; }
 .led-core {
   width: 8px; height: 8px; border-radius: 50%;
-  background: var(--sig-err); transition: all 0.3s;
+  background: var(--sig-err); transition: background-color 0.3s, box-shadow 0.3s;
 }
 .led-indicator.on .led-core {
   background: var(--sig-run); box-shadow: 0 0 8px var(--sig-run), 0 0 14px rgba(61,214,140,0.5);
@@ -1305,7 +1305,7 @@ watch(pollInterval, () => {
 .radio input { display: none; }
 .radio-mark {
   width: 14px; height: 14px; border: 1px solid var(--border-strong);
-  border-radius: 50%; position: relative; transition: all 0.18s;
+  border-radius: 50%; position: relative; transition: background-color 0.18s, box-shadow 0.18s, transform 0.18s;
 }
 .radio input:checked + .radio-mark {
   border-color: var(--sig-data); background: var(--sig-data);
@@ -1336,7 +1336,7 @@ watch(pollInterval, () => {
 .btn-back {
   padding: 7px 12px; background: transparent; border: 1px solid var(--border-strong);
   color: var(--text); border-radius: var(--radius); cursor: pointer;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; transition: all 0.18s;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; transition: background-color 0.18s, color 0.18s, border-color 0.18s;
 }
 .btn-back:hover { border-color: var(--sig-data); color: var(--sig-data); }
 .panel-title { display: flex; align-items: center; gap: 8px; flex: 1; }
@@ -1352,7 +1352,7 @@ watch(pollInterval, () => {
   padding: 8px 14px; background: transparent; border: 1px solid transparent;
   color: var(--text-dim); border-radius: var(--radius); cursor: pointer;
   font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
-  transition: all 0.18s; display: flex; align-items: center; gap: 6px; white-space: nowrap;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s, box-shadow 0.18s; display: flex; align-items: center; gap: 6px; white-space: nowrap;
 }
 .panel-tab:hover { background: var(--bg-elev-2); color: var(--text); }
 .panel-tab.active {
@@ -1383,7 +1383,7 @@ watch(pollInterval, () => {
   padding: 7px 14px; background: var(--bg-elev-1); border: 1px solid var(--border-strong);
   color: var(--text); border-radius: var(--radius); cursor: pointer;
   font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em;
-  transition: all 0.16s;
+  transition: background-color 0.16s, color 0.16s, border-color 0.16s;
 }
 .op-btn:hover { border-color: var(--sig-data); color: var(--sig-data); background: var(--bg-elev-2); }
 .op-btn:active { transform: translateY(1px); }
@@ -1419,7 +1419,7 @@ watch(pollInterval, () => {
 .quick-btn {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   padding: 14px 8px; background: var(--bg-elev-1); border: 1px solid var(--border);
-  border-radius: var(--radius); cursor: pointer; transition: all 0.2s;
+  border-radius: var(--radius); cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 .quick-btn:hover {
   transform: translateY(-2px); border-color: var(--sig-data);
@@ -1438,7 +1438,7 @@ watch(pollInterval, () => {
   padding: 12px; background: var(--bg-elev-1); border: 1px solid var(--border);
   border-radius: var(--radius); cursor: pointer;
   font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
-  transition: all 0.18s;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s, box-shadow 0.18s;
 }
 .trigger-btn:hover { transform: translateY(-2px); }
 .trigger-btn.start { color: var(--sig-run); border-color: rgba(61,214,140,0.4); }
@@ -1457,7 +1457,7 @@ watch(pollInterval, () => {
 }
 .gauge-card {
   padding: 14px; background: var(--bg-elev-1); border: 1px solid var(--border);
-  border-radius: var(--radius); transition: all 0.2s; position: relative; overflow: hidden;
+  border-radius: var(--radius); transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s; position: relative; overflow: hidden;
 }
 .gauge-card:hover { border-color: var(--sig-data); }
 .gauge-head {
@@ -1502,13 +1502,13 @@ watch(pollInterval, () => {
 .led-cell {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
   padding: 10px 4px; background: var(--bg-elev-1); border: 1px solid var(--border);
-  border-radius: var(--radius); cursor: pointer; transition: all 0.18s;
+  border-radius: var(--radius); cursor: pointer; transition: background-color 0.18s, color 0.18s, border-color 0.18s, box-shadow 0.18s;
 }
 .led-cell:hover { border-color: var(--sig-data); transform: scale(1.05); }
 .led-bulb {
   width: 16px; height: 16px; border-radius: 50%;
   background: var(--bg-elev-3); border: 1px solid var(--border-strong);
-  transition: all 0.2s;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 .led-cell.on .led-bulb {
   background: var(--sig-run); border-color: var(--sig-run);
@@ -1545,7 +1545,7 @@ watch(pollInterval, () => {
 .mem-offset { width: 64px; color: var(--sig-warn); flex-shrink: 0; }
 .mem-cell {
   width: 22px; text-align: center; padding: 2px 0; border-radius: var(--radius-sm);
-  color: var(--text-faint); transition: all 0.15s;
+  color: var(--text-faint); transition: color 0.15s, background-color 0.15s;
 }
 .mem-cell.head { color: var(--text-faint); font-weight: 600; }
 .mem-cell.nonzero { color: var(--sig-data); background: rgba(74,158,255,0.08); }
