@@ -1,0 +1,61 @@
+# =====================================================================
+# S7 + Modbus 软网关配置文件(对标 S7-200 SMART)
+# =====================================================================
+# S7-200 SMART 关键参数:
+#   rack=0, slot=1 (固定值,和 S7-1200/1500 的 slot=0 不同)
+#   V 区 = DB1     (snap7 用 db_read(1, offset, size) 读写 V 区)
+#   PLC 侧必须启用: Micro/WIN SMART → 系统块 → 安全 → 允许 PUT/GET 通信
+# =====================================================================
+
+# ----- 网关本身对外提供的服务 -----
+server:
+  # Modbus TCP 服务器:上位机/其他 Modbus 设备从这里读数据
+  modbus_tcp:
+    enable: true
+    host: 0.0.0.0       # 监听地址,0.0.0.0 = 所有网卡
+    port: 502           # Modbus TCP 标准端口
+  # S7 服务器:让 PC 像一台虚拟西门子 PLC(选开)
+  s7_server:
+    enable: false
+    host: 0.0.0.0
+    port: 102           # S7 标准端口
+
+# ----- 上游真实 PLC(被采集方)-----
+plcs:
+  plc_a:
+    name: "S7-200 SMART"
+    ip: 192.168.2.1     # ← 改成你 PLC 的实际 IP(运行 connect_real_plc.ps1 会自动更新)
+    port: 102            # S7 标准端口
+    rack: 0
+    slot: 1              # S7-200 SMART 固定 slot=1
+    db_number: 1         # V 区 = DB1
+    enabled: true
+  # 第二台 PLC(没有就保持 enabled: false,避免连接超时)
+  plc_b:
+    name: "2#PLC"
+    ip: 192.168.2.2
+    port: 102
+    rack: 0
+    slot: 1
+    db_number: 1
+    enabled: false
+
+# ----- 采集与转发 -----
+gateway:
+  poll_interval_ms: 200        # 轮询周期(毫秒)
+  timeout_ms: 2000             # 单次读写超时
+
+  # === 模式 1: PLC -> Modbus (采集 PLC V 区数据写到 Modbus 寄存器) ===
+  plc_to_modbus:
+    enable: true
+    mappings:
+      - plc: plc_a
+        db: 1                   # V 区 = DB1
+        start: 0               # VB0 开始
+        length: 32             # 读取 32 字节(VB0~VB31)
+        modbus_addr: 0         # 对应 Modbus 寄存器 0~15
+
+  # === 模式 2: PLC <-> PLC 双向互传(需要两台 PLC,启用 plc_b 后再开) ===
+  plc_bridge:
+    enable: false
+    pairs: []

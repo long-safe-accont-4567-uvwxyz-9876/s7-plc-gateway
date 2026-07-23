@@ -1,0 +1,33 @@
+# 端到端测试配置:连本地 snap7 模拟 PLC(1102 端口),Modbus 用 5020
+server:
+  modbus_tcp:
+    enable: true
+    host: 127.0.0.1
+    port: 5020
+  s7_server:
+    enable: false
+
+plcs:
+  plc_a:
+    name: "模拟PLC"
+    ip: 127.0.0.1
+    port: 1102
+    rack: 0
+    slot: 1
+    db_number: 1
+    enabled: true
+
+gateway:
+  poll_interval_ms: 100
+  timeout_ms: 2000
+  plc_to_modbus:
+    enable: true
+    mappings:
+      - plc: plc_a
+        db: 1
+        start: 0
+        length: 8
+        modbus_addr: 0
+  plc_bridge:
+    enable: false
+    pairs: []

@@ -1,0 +1,50 @@
+/* ===== 全局样式:深色工业风 ===== */
+:root {
+  --bg: #0f1419;
+  --bg-card: #1a1f2e;
+  --bg-card-hover: #222838;
+  --border: #2a3142;
+  --text: #e4e7ec;
+  --text-dim: #8b95a7;
+  --accent: #3dd68c;        /* 绿色 - 运行/在线 */
+  --accent-blue: #4a9eff;   /* 蓝色 - 数据 */
+  --accent-orange: #ff9f43; /* 橙色 - 警告 */
+  --accent-red: #ff5b5b;    /* 红色 - 离线/错误 */
+  --accent-purple: #a78bfa; /* 紫色 - 可写 */
+  --radius: 10px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app { min-height: 100vh; }
+
+/* ===== 通用动画 ===== */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.fade-enter-active, .fade-leave-active { transition: all 0.3s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; transform: scale(0.96); }
+
+/* ===== 滚动条 ===== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #3a4258; }

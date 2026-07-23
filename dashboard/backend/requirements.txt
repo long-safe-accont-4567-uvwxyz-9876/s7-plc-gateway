@@ -1,0 +1,7 @@
+# 仪表盘后端依赖
+fastapi>=0.110
+uvicorn[standard]>=0.27
+# S7 协议(复用网关的 snap7)
+python-snap7>=1.3.0
+# 配置解析
+pyyaml>=6.0

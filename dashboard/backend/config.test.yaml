@@ -1,0 +1,34 @@
+# 测试用网关配置:PLC 指向本地 snap7 模拟 PLC
+server:
+  modbus_tcp:
+    enable: false
+  s7_server:
+    enable: false
+
+plcs:
+  plc_a:
+    name: "1#线主站"
+    ip: 127.0.0.1
+    port: 1102
+    rack: 0
+    slot: 1
+    db_number: 1
+    enabled: true
+  plc_b:
+    name: "2#线从站"
+    ip: 127.0.0.1
+    port: 1102
+    rack: 0
+    slot: 1
+    db_number: 1
+    enabled: true
+
+gateway:
+  poll_interval_ms: 200
+  timeout_ms: 2000
+  plc_to_modbus:
+    enable: false
+    mappings: []
+  plc_bridge:
+    enable: false
+    pairs: []

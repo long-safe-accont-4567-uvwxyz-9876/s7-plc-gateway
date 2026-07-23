@@ -1,0 +1,73 @@
+# ============================================================
+# 仪表盘监控数据点配置(对标 S7-200 SMART)
+# ============================================================
+# S7-200 SMART 地址映射关系:
+#   V 区 = DB1   (snap7 用 db_read(1, offset, size) 读 V 区)
+#   I 区 = 输入
+#   Q 区 = 输出
+#   M 区 = 标志位
+#   rack=0, slot=1 (S7-200 SMART 固定,和 S7-1200/1500 不同!)
+#
+# PLC 侧必须启用(否则 snap7 连不上):
+#   Micro/WIN SMART → 系统块 → 安全 → 勾选"允许 PUT/GET 通信"
+#   然后下载系统块到 PLC
+
+# 数据采集周期(毫秒)
+poll_interval_ms: 500
+
+points:
+  # ===== PLC 数据点 =====
+  # 修改 offset 对应你 PLC 程序里的 V 区地址
+  # offset 0 = VB0, offset 4 = VB4, 以此类推
+
+  - name: "温度"
+    plc: plc_a
+    db: 1                   # S7-200 SMART 的 V 区 = DB1
+    offset: 0               # VB0 (real32 = VD0)
+    type: real32
+    unit: "°C"
+    writable: false
+  - name: "压力"
+    plc: plc_a
+    db: 1
+    offset: 4               # VD4
+    type: real32
+    unit: "MPa"
+    writable: false
+  - name: "运行状态"
+    plc: plc_a
+    db: 1
+    offset: 8               # VW8
+    type: uint16
+    unit: ""
+    writable: false
+  - name: "设定速度"
+    plc: plc_a
+    db: 1
+    offset: 10              # VD10
+    type: real32
+    unit: "rpm"
+    writable: true          # 可写,前端显示写入按钮
+  - name: "产量计数"
+    plc: plc_a
+    db: 1
+    offset: 14              # VD14
+    type: uint32
+    unit: "个"
+    writable: false
+  - name: "故障代码"
+    plc: plc_a
+    db: 1
+    offset: 18              # VW18
+    type: uint16
+    unit: ""
+    writable: false
+
+  # ===== 如果有第二台 PLC,取消注释并改 plc 为 plc_b =====
+  # - name: "2#温度"
+  #   plc: plc_b
+  #   db: 1
+  #   offset: 0
+  #   type: real32
+  #   unit: "°C"
+  #   writable: false
